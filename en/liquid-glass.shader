@@ -283,7 +283,7 @@ float4 mainImage(VertData v_in) : TARGET
     // Superellipse gradient: q^(sq-1). With sq = 2 it is q, same as before.
     // Normalized by the largest component before pow, for the same reason as in lengthN.
     float m_c = max(n_corner.x, n_corner.y);
-    float2 n_dir = (m_c > 0.0001) ? pow(n_corner / m_c, sq - 1.0) : n_inside;
+    float2 n_dir = (m_c > 0.0001) ? pow(n_corner / m_c, float2(sq - 1.0, sq - 1.0)) : n_inside;
     float2 sgn = float2(p.x >= 0.0 ? 1.0 : -1.0, p.y >= 0.0 ? 1.0 : -1.0);
     float2 n = (n_dir * sgn) / max(length(n_dir), 0.0001);
 
